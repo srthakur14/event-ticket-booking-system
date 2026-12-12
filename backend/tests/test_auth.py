@@ -43,3 +43,14 @@ def test_login_with_wrong_password_is_rejected(client):
     response = client.post("/api/auth/login", json={**USER, "password": "wrongpass"})
 
     assert response.status_code == 401
+
+
+def test_me_returns_logged_in_user(client, user_headers):
+    response = client.get("/api/auth/me", headers=user_headers)
+
+    assert response.status_code == 200
+    assert response.json()["email"] == "user@test.com"
+
+
+def test_me_requires_login(client):
+    assert client.get("/api/auth/me").status_code == 401
