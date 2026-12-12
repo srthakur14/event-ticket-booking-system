@@ -77,6 +77,11 @@ def search_events(
     return db.scalars(query).all()
 
 
+@router.get("/{event_id}", response_model=EventOut)
+def get_event(event_id: int, db: Session = Depends(get_db)):
+    return get_event_or_404(db, event_id)
+
+
 @router.post("", response_model=EventOut, status_code=201, dependencies=[Depends(require_admin)])
 def create_event(data: EventIn, db: Session = Depends(get_db)):
     if code_taken(db, data.code):
