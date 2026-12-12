@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { useAuth } from "./AuthContext.jsx";
 import AuthPage from "./pages/AuthPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
 import EventsPage from "./pages/EventsPage.jsx";
+import MyBookingsPage from "./pages/MyBookingsPage.jsx";
 
 // Each entry is one tab in the navigation bar.
-const PAGES = [{ id: "events", label: "Events", component: EventsPage }];
+const ALL_PAGES = [
+  { id: "events", label: "Events", component: EventsPage },
+  { id: "bookings", label: "My Bookings", component: MyBookingsPage },
+  { id: "admin", label: "Admin", component: AdminPage, adminOnly: true },
+];
 
 export default function App() {
   const { user, loading, logout } = useAuth();
@@ -13,6 +19,7 @@ export default function App() {
   if (loading) return <p className="p-10 text-center text-slate-500">Loading...</p>;
   if (!user) return <AuthPage />;
 
+  const PAGES = ALL_PAGES.filter((p) => !p.adminOnly || user.is_admin);
   const Page = PAGES.find((p) => p.id === pageId).component;
   return (
     <div className="min-h-screen">
