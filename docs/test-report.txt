@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/Downloads/Event-Ticket-Booking-System/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/admin/Downloads/Event-Ticket-Booking-System/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_auth.py::test_register_creates_user_without_exposing_password PASSED [  2%]
+tests/test_auth.py::test_configured_admin_email_becomes_admin PASSED     [  4%]
+tests/test_auth.py::test_duplicate_email_is_rejected PASSED              [  6%]
+tests/test_auth.py::test_short_password_is_rejected PASSED               [  9%]
+tests/test_auth.py::test_login_returns_token PASSED                      [ 11%]
+tests/test_auth.py::test_login_with_wrong_password_is_rejected PASSED    [ 13%]
+tests/test_auth.py::test_me_returns_logged_in_user PASSED                [ 15%]
+tests/test_auth.py::test_me_requires_login PASSED                        [ 18%]
+tests/test_bookings.py::test_booking_requires_login PASSED               [ 20%]
+tests/test_bookings.py::test_successful_booking_is_recorded_and_reduces_seats PASSED [ 22%]
+tests/test_bookings.py::test_invalid_ticket_counts_are_rejected_and_seats_unchanged PASSED [ 25%]
+tests/test_bookings.py::test_booking_more_than_available_is_rejected PASSED [ 27%]
+tests/test_bookings.py::test_past_event_cannot_be_booked PASSED          [ 29%]
+tests/test_bookings.py::test_booking_unknown_event_returns_404 PASSED    [ 31%]
+tests/test_bookings.py::test_total_price_keeps_price_at_booking_time PASSED [ 34%]
+tests/test_bookings.py::test_my_bookings_lists_only_own_bookings PASSED  [ 36%]
+tests/test_bookings.py::test_cancel_returns_seats_and_marks_cancelled PASSED [ 38%]
+tests/test_bookings.py::test_only_owner_can_cancel PASSED                [ 40%]
+tests/test_bookings.py::test_booking_cannot_be_cancelled_twice PASSED    [ 43%]
+tests/test_bookings.py::test_cannot_cancel_after_event_started PASSED    [ 45%]
+tests/test_bookings.py::test_cancel_unknown_booking_returns_404 PASSED   [ 47%]
+tests/test_bookings.py::test_admin_adds_seats PASSED                     [ 50%]
+tests/test_bookings.py::test_normal_user_cannot_add_seats PASSED         [ 52%]
+tests/test_bookings.py::test_add_seats_rejects_invalid_numbers_and_unknown_events PASSED [ 54%]
+tests/test_bookings.py::test_event_with_bookings_cannot_be_deleted PASSED [ 56%]
+tests/test_event_detail.py::test_get_event_returns_its_details PASSED    [ 59%]
+tests/test_event_detail.py::test_get_unknown_event_returns_404 PASSED    [ 61%]
+tests/test_event_detail.py::test_get_event_requires_login PASSED         [ 63%]
+tests/test_events.py::test_events_require_login PASSED                   [ 65%]
+tests/test_events.py::test_normal_user_cannot_create_event PASSED        [ 68%]
+tests/test_events.py::test_admin_creates_event PASSED                    [ 70%]
+tests/test_events.py::test_duplicate_event_code_is_rejected PASSED       [ 72%]
+tests/test_events.py::test_negative_seats_are_rejected PASSED            [ 75%]
+tests/test_events.py::test_list_shows_only_upcoming_events_soonest_first PASSED [ 77%]
+tests/test_events.py::test_search_by_name_is_case_insensitive PASSED     [ 79%]
+tests/test_events.py::test_search_by_venue_and_category PASSED           [ 81%]
+tests/test_events.py::test_search_by_price_range PASSED                  [ 84%]
+tests/test_events.py::test_search_by_date_range PASSED                   [ 86%]
+tests/test_events.py::test_admin_updates_event PASSED                    [ 88%]
+tests/test_events.py::test_update_to_existing_code_is_rejected PASSED    [ 90%]
+tests/test_events.py::test_update_keeping_own_code_is_allowed PASSED     [ 93%]
+tests/test_events.py::test_update_unknown_event_returns_404 PASSED       [ 95%]
+tests/test_events.py::test_normal_user_cannot_update_or_delete PASSED    [ 97%]
+tests/test_events.py::test_admin_deletes_event PASSED                    [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/admin/Downloads/Event-Ticket-Booking-System/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 44 passed, 1 warning in 46.23s ========================
