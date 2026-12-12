@@ -3,7 +3,7 @@ import secrets
 
 from fastapi import FastAPI
 
-from app import auth, events
+from app import auth, bookings, events
 from app.database import create_session_factory
 
 
@@ -17,4 +17,5 @@ def create_app(database_url: str | None = None, admin_email: str | None = None) 
     app.state.jwt_secret = os.getenv("JWT_SECRET") or secrets.token_hex(32)
     app.include_router(auth.router)
     app.include_router(events.router)
+    app.include_router(bookings.router)
     return app

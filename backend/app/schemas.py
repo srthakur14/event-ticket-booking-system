@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StrictInt, field_serializer, field_validator
 
 
 class Credentials(BaseModel):
@@ -39,7 +39,40 @@ class EventIn(BaseModel):
         return value
 
 
+def as_utc(value: datetime) -> datetime:
+    """Dates are stored naive (UTC); tell the client explicitly that they are UTC."""
+    return value.replace(tzinfo=timezone.utc)
+
+
 class EventOut(EventIn):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+    @field_serializer("date_time")
+    def serialize_date_time(self, value: datetime) -> datetime:
+        return as_utc(value)
+
+
+class SeatsIn(BaseModel):
+    seats: StrictInt = Field(ge=1)
+
+
+class BookingIn(BaseModel):
+    tickets: StrictInt = Field(ge=1)  # whole numbers only
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    event_id: int
+    tickets: int
+    total_price: float
+    booked_at: datetime
+    status: str
+    event: EventOut
+
+    @field_serializer("booked_at")
+    def serialize_booked_at(self, value: datetime) -> datetime:
+        return as_utc(value)

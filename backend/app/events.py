@@ -2,13 +2,13 @@
 from datetime import date, datetime, time, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.deps import get_current_user, get_db, require_admin
-from app.models import Event
-from app.schemas import EventIn, EventOut
+from app.models import Booking, Event
+from app.schemas import EventIn, EventOut, SeatsIn
 
 router = APIRouter(prefix="/api/events", tags=["events"], dependencies=[Depends(get_current_user)])
 
@@ -100,5 +100,20 @@ def update_event(event_id: int, data: EventIn, db: Session = Depends(get_db)):
 
 @router.delete("/{event_id}", status_code=204, dependencies=[Depends(require_admin)])
 def delete_event(event_id: int, db: Session = Depends(get_db)):
-    db.delete(get_event_or_404(db, event_id))
+    event = get_event_or_404(db, event_id)
+    if db.scalar(select(Booking.id).where(Booking.event_id == event_id).limit(1)):
+        raise HTTPException(409, "Event has bookings and cannot be deleted")
+    db.delete(event)
     db.commit()
+
+
+@router.post("/{event_id}/add-seats", response_model=EventOut, dependencies=[Depends(require_admin)])
+def add_seats(event_id: int, data: SeatsIn, db: Session = Depends(get_db)):
+    event = get_event_or_404(db, event_id)
+    # Increment inside the database so simultaneous requests cannot overwrite each other.
+    db.execute(
+        update(Event).where(Event.id == event_id).values(seats_available=Event.seats_available + data.seats)
+    )
+    db.commit()
+    db.refresh(event)
+    return event
